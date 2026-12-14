@@ -374,13 +374,25 @@ export const COMPANY_SECTIONS = {
     ],
   },
   leadership: {
-    eyebrow: 'LEADERSHIP',
-    title: 'Principal engineers and builders at the helm.',
-    lead: 'Our leadership team combines deep distributed-systems engineering with hands-on enterprise transformation experience.',
+    eyebrow: 'LEADERSHIP & GOVERNANCE',
+    title: 'Founder-led engineering & architecture-first governance.',
+    lead: 'AEVYOM® Technologies is led directly by its founding product and systems builders—focused on clean engineering, measurable reliability, and long-term client partnerships.',
     points: [
-      { title: 'Arjun Mehta — Chief Executive & AI Architect', detail: '15+ years building distributed enterprise platforms and deterministic AI orchestration systems.' },
-      { title: 'Priya Nair — VP of Platform Engineering', detail: 'Leads Sahajo® core architecture, high-throughput event ledgers, and global delivery excellence.' },
-      { title: 'Vikram Rao — Head of Cloud & Security', detail: 'Specializes in zero-trust multi-tenant SaaS infrastructure, FinOps, and SOC2/ISO compliance.' },
+      {
+        title: 'Architecture-First Leadership',
+        detail:
+          'Every system—from Amazex® AI agents to Sahajo® ERP ledgers—is designed for clarity, security, and maintainability from day one.',
+      },
+      {
+        title: 'Direct Builder Accountability',
+        detail:
+          'Clients work directly with core product builders and solutions architects rather than layers of account management.',
+      },
+      {
+        title: 'Zero-Trust Security & Delivery Rigor',
+        detail:
+          'SOC2/ISO-aligned engineering practices, automated verification, and transparent SLA telemetry across every release.',
+      },
     ],
   },
   careers: {

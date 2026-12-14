@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 import { Modals } from './components/Modals';
 import { AmazexPage } from './components/AmazexPage';
 import { SahajoPage } from './components/SahajoPage';
+import { FooterDetailPage } from './components/FooterDetailPage';
 import { api } from './lib/api';
 import { useAppRouter } from './lib/router';
 import type { ActiveModal, InsightArticle } from './types';
@@ -90,6 +91,12 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const isDetailRoute =
+    route.startsWith('/services/') ||
+    route.startsWith('/industries/') ||
+    route.startsWith('/company/') ||
+    route.startsWith('/legal/');
+
   return (
     <>
       {route === '/products/amazex' ? (
@@ -107,6 +114,13 @@ export default function App() {
           onRequestDemo={(interest) =>
             setModal({ type: 'inquiry', preselectedInterest: interest })
           }
+        />
+      ) : isDetailRoute ? (
+        <FooterDetailPage
+          route={route}
+          onNavigate={navigate}
+          onOpenInquiry={(interest) => setModal({ type: 'inquiry', preselectedInterest: interest })}
+          onBookAppointment={() => setModal({ type: 'appointment' })}
         />
       ) : (
         <div className="min-h-screen flex flex-col bg-[#F8F6F0] dark:bg-[#07090F] text-[#0B0F17] dark:text-[#F8FAFC] transition-colors">

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, Github, Linkedin, Youtube } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Github, Linkedin, Youtube } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { INDUSTRIES, PRODUCTS, SERVICES } from '../data/platformData';
 import { api } from '../lib/api';
@@ -8,11 +8,14 @@ import type { AppRoute } from '../lib/router';
 import type { ActiveModal } from '../types';
 
 interface FooterProps {
-  onOpenModal: (modal: ActiveModal) => void;
-  onNavigate: (route: AppRoute) => void;
+  onOpenModal?: (modal: ActiveModal) => void;
+  onNavigate?: (route: AppRoute) => void;
 }
 
-export function Footer({ onOpenModal, onNavigate }: FooterProps) {
+const linkClass =
+  'group inline-flex items-center gap-1 text-left text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors';
+
+export function Footer(_props: FooterProps) {
   const { theme } = useTheme();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -34,181 +37,154 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
     }
   };
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#07090F] text-slate-600 dark:text-slate-300 transition-colors">
+    <footer className="border-t border-[#E2DDD2] dark:border-slate-800/80 bg-white dark:bg-[#07090F] text-slate-600 dark:text-slate-300 transition-colors">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.55fr_1.05fr_0.8fr_1.2fr_0.9fr_1.45fr]">
           {/* Column 1: Brand */}
-          <div className="lg:col-span-3">
+          <div>
             <BrandLogo darkText={theme === 'light'} />
             <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Engineering intelligent software, building scalable platforms, and creating products
               that drive real business impact.
             </p>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex items-center gap-2.5">
               <a
                 href="https://www.linkedin.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="AEVYOM on LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F1624] text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2DDD2] dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0F1624] text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
               <a
                 href="https://www.youtube.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="AEVYOM on YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F1624] text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2DDD2] dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0F1624] text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 <Youtube className="h-4 w-4" />
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/ANI-PANDEY/AEVYOM"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="AEVYOM on GitHub"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F1624] text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2DDD2] dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0F1624] text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 <Github className="h-4 w-4" />
               </a>
               <a
                 href="https://x.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="AEVYOM on X"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F1624] font-mono text-xs font-bold text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2DDD2] dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0F1624] font-mono text-xs font-bold text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 𝕏
               </a>
             </div>
           </div>
 
-          {/* Column 2: Services */}
-          <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] dark:text-white uppercase">
+          {/* Column 2: Services (Opens explained page in new window) */}
+          <div>
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0B0F17] dark:text-white uppercase">
               Services
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.map((svc) => (
                 <li key={svc.id}>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal({ type: 'service', service: svc })}
-                    className="text-left text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
+                  <a
+                    href={`/services/${svc.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
                   >
-                    {svc.title}
-                  </button>
+                    <span>{svc.title}</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3: Products */}
-          <div className="lg:col-span-1">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] dark:text-white uppercase">
+          {/* Column 3: Products (Opens dedicated product site in new window) */}
+          <div>
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0B0F17] dark:text-white uppercase">
               Products
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {PRODUCTS.map((product) => (
                 <li key={product.id}>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onNavigate(product.id === 'amazex' ? '/products/amazex' : '/products/sahajo')
-                    }
-                    className="capitalize text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
+                  <a
+                    href={product.id === 'amazex' ? '/products/amazex' : '/products/sahajo'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} capitalize`}
                   >
-                    {product.name}
-                  </button>
+                    <span>{product.name}</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 4: Industries */}
-          <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] dark:text-white uppercase">
+          {/* Column 4: Industries (Opens explained industry blueprint in new window) */}
+          <div>
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0B0F17] dark:text-white uppercase">
               Industries
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {INDUSTRIES.map((ind) => (
                 <li key={ind.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo('industries')}
-                    className="text-left text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
+                  <a
+                    href={`/industries/${ind.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
                   >
-                    {ind.name}
-                  </button>
+                    <span>{ind.name}</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 5: Company */}
-          <div className="lg:col-span-1">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] dark:text-white uppercase">
+          {/* Column 5: Company (Opens explained company page in new window) */}
+          <div>
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0B0F17] dark:text-white uppercase">
               Company
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal({ type: 'company', section: 'about' })}
-                  className="text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
-                >
-                  About Us
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal({ type: 'company', section: 'leadership' })}
-                  className="text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
-                >
-                  Leadership
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal({ type: 'company', section: 'careers' })}
-                  className="text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
-                >
-                  Careers
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal({ type: 'company', section: 'news' })}
-                  className="text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
-                >
-                  News &amp; Media
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal({ type: 'inquiry' })}
-                  className="text-slate-600 dark:text-slate-400 hover:text-[#6D28D9] dark:hover:text-white transition-colors"
-                >
-                  Contact Us
-                </button>
-              </li>
+              {[
+                { label: 'About Us', href: '/company/about' },
+                { label: 'Leadership', href: '/company/leadership' },
+                { label: 'Careers', href: '/company/careers' },
+                { label: 'News & Media', href: '/company/news' },
+                { label: 'Contact Us', href: '/company/contact' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 6: Stay Updated */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0F172A] dark:text-white uppercase">
+          <div>
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-[#0B0F17] dark:text-white uppercase">
               Stay Updated
             </h3>
             <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
@@ -222,7 +198,7 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Work email address"
                 aria-label="Email address for newsletter"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0F1624] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#6D28D9] dark:focus:border-[#7C3AED] focus:outline-none"
+                className="w-full rounded-xl border border-[#E2DDD2] dark:border-slate-700 bg-[#FAF9F5] dark:bg-[#0F1624] px-3.5 py-2.5 text-sm text-[#0B0F17] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#6D28D9] dark:focus:border-[#7C3AED] focus:outline-none"
               />
               <button
                 type="submit"
@@ -248,31 +224,34 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-slate-200 dark:border-slate-800/80 pt-8 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        {/* Bottom Legal Bar (Opens explained legal pages in new window) */}
+        <div className="mt-14 flex flex-col gap-4 border-t border-[#E2DDD2] dark:border-slate-800/80 pt-8 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <div>© 2026 AEVYOM Technologies. All rights reserved.</div>
           <div className="flex flex-wrap items-center gap-6">
-            <button
-              type="button"
-              onClick={() => onOpenModal({ type: 'company', section: 'privacy' })}
-              className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
+            <a
+              href="/legal/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#0B0F17] dark:hover:text-slate-200 transition-colors"
             >
               Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenModal({ type: 'company', section: 'terms' })}
-              className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
+            </a>
+            <a
+              href="/legal/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#0B0F17] dark:hover:text-slate-200 transition-colors"
             >
               Terms of Use
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenModal({ type: 'company', section: 'cookies' })}
-              className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
+            </a>
+            <a
+              href="/legal/cookies"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#0B0F17] dark:hover:text-slate-200 transition-colors"
             >
               Cookie Policy
-            </button>
+            </a>
           </div>
         </div>
       </div>

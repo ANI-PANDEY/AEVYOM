@@ -17,7 +17,7 @@ AMEZEX/
 
 ## Quick Start
 
-### 1. Start the Backend API (`http://localhost:5001`)
+### 1. Start the Backend API (`http://localhost:5050`)
 
 ```bash
 cd backend

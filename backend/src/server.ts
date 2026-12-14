@@ -7,7 +7,7 @@ import { initializeDatabase } from './db/database.js';
 import { seedDatabase } from './data/seed.js';
 import { apiRouter } from './routes/apiRoutes.js';
 
-const PORT = Number(process.env.PORT ?? 5001);
+const PORT = Number(process.env.PORT ?? 5050);
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000';
 
 initializeDatabase();

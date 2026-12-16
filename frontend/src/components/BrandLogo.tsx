@@ -147,35 +147,35 @@ export function SahajoMark({ size = 28 }: { size?: number }) {
       className="shrink-0"
     >
       <defs>
-        <linearGradient id="sahajo-cyan" x1="30" y1="10" x2="70" y2="90" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#18E0F0" />
-          <stop offset="100%" stopColor="#00B4D8" />
+        <linearGradient id="sahajo-cyan" x1="35" y1="6" x2="65" y2="94" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#14DFEE" />
+          <stop offset="100%" stopColor="#00C4DF" />
         </linearGradient>
-        <linearGradient id="sahajo-orange" x1="12" y1="30" x2="46" y2="70" gradientUnits="userSpaceOnUse">
+        <linearGradient id="sahajo-orange" x1="10" y1="30" x2="42" y2="74" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FF8C00" />
-          <stop offset="100%" stopColor="#F96302" />
+          <stop offset="100%" stopColor="#F45D01" />
         </linearGradient>
-        <linearGradient id="sahajo-purple" x1="54" y1="28" x2="88" y2="72" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#6D00B8" />
-          <stop offset="100%" stopColor="#8A00C2" />
+        <linearGradient id="sahajo-purple" x1="58" y1="26" x2="90" y2="70" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#5E00A8" />
+          <stop offset="100%" stopColor="#8500C4" />
         </linearGradient>
       </defs>
 
-      {/* Left Orange Wing */}
+      {/* Left Orange Wing (with crisp gap from Cyan S) */}
       <path
-        d="M36 28 C25 36 14 44 14 52 C14 60 28 70 36 74 C42 77 45 72 43 66 C39 58 34 51 34 42 C34 36 37 31 36 28 Z"
+        d="M26 24 C17 34 9 43 9 50 C9 57 18 66 27 73 C33 77 41 73 41 66 C41 61 36 55 32 49 C28 43 26 34 26 24 Z"
         fill="url(#sahajo-orange)"
       />
 
-      {/* Right Royal Violet Wing */}
+      {/* Right Royal Violet Wing (exact 180-deg rotational symmetry) */}
       <path
-        d="M64 72 C75 64 86 56 86 48 C86 40 72 30 64 26 C58 23 55 28 57 34 C61 42 66 49 66 58 C66 64 63 69 64 72 Z"
+        d="M74 76 C83 66 91 57 91 50 C91 43 82 34 73 27 C67 23 59 27 59 34 C59 39 64 45 68 51 C72 57 74 66 74 76 Z"
         fill="url(#sahajo-purple)"
       />
 
       {/* Center Flowing Cyan 'S' Ribbon */}
       <path
-        d="M72 20 C62 10 40 11 33 24 C26 37 36 47 45 54 C54 61 58 66 54 73 C50 80 36 81 26 73 C32 88 58 91 68 77 C77 64 68 51 57 42 C48 35 44 29 48 23 C52 17 64 17 72 20 Z"
+        d="M73 22 C63 7 38 7 30 22 C24 33 30 44 41 53 C51 61 56 67 52 75 C48 82 35 83 27 78 C37 93 62 93 70 78 C76 67 70 56 59 47 C49 39 44 33 48 25 C52 18 65 17 73 22 Z"
         fill="url(#sahajo-cyan)"
       />
     </svg>

@@ -135,49 +135,15 @@ export function AmazexMark({ size = 28 }: { size?: number }) {
   );
 }
 
-export function SahajoMark({ size = 28 }: { size?: number }) {
+export function SahajoMark({ size = 32 }: { size?: number }) {
   return (
-    <svg
+    <img
+      src="/sahajo-logo.jpg"
+      alt="Sahajo Logo"
       width={size}
       height={size}
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Sahajo Logo"
-      className="shrink-0"
-    >
-      <defs>
-        <linearGradient id="sahajo-cyan" x1="35" y1="6" x2="65" y2="94" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#14DFEE" />
-          <stop offset="100%" stopColor="#00C4DF" />
-        </linearGradient>
-        <linearGradient id="sahajo-orange" x1="10" y1="30" x2="42" y2="74" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FF8C00" />
-          <stop offset="100%" stopColor="#F45D01" />
-        </linearGradient>
-        <linearGradient id="sahajo-purple" x1="58" y1="26" x2="90" y2="70" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#5E00A8" />
-          <stop offset="100%" stopColor="#8500C4" />
-        </linearGradient>
-      </defs>
-
-      {/* Left Orange Wing (with crisp gap from Cyan S) */}
-      <path
-        d="M26 24 C17 34 9 43 9 50 C9 57 18 66 27 73 C33 77 41 73 41 66 C41 61 36 55 32 49 C28 43 26 34 26 24 Z"
-        fill="url(#sahajo-orange)"
-      />
-
-      {/* Right Royal Violet Wing (exact 180-deg rotational symmetry) */}
-      <path
-        d="M74 76 C83 66 91 57 91 50 C91 43 82 34 73 27 C67 23 59 27 59 34 C59 39 64 45 68 51 C72 57 74 66 74 76 Z"
-        fill="url(#sahajo-purple)"
-      />
-
-      {/* Center Flowing Cyan 'S' Ribbon */}
-      <path
-        d="M73 22 C63 7 38 7 30 22 C24 33 30 44 41 53 C51 61 56 67 52 75 C48 82 35 83 27 78 C37 93 62 93 70 78 C76 67 70 56 59 47 C49 39 44 33 48 25 C52 18 65 17 73 22 Z"
-        fill="url(#sahajo-cyan)"
-      />
-    </svg>
+      style={{ width: size, height: size }}
+      className="rounded-lg object-cover shrink-0"
+    />
   );
 }

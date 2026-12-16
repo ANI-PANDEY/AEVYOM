@@ -20,7 +20,7 @@ import {
   Compass,
   RefreshCw,
 } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
+import { AmazexMark, BrandLogo, SahajoMark } from './BrandLogo';
 import { useTheme } from '../lib/theme';
 import type { AppRoute } from '../lib/router';
 import { INDUSTRIES, PRODUCTS, SERVICES, SOLUTIONS } from '../data/platformData';
@@ -144,9 +144,16 @@ export function Navbar({ onOpenModal, onNavigate }: NavbarProps) {
                       className="w-full rounded-xl border border-slate-100 dark:border-slate-800 p-3.5 text-left hover:border-slate-200 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-base font-bold text-slate-900 dark:text-white">
-                          {product.name}
-                          <sup className="text-[10px]">{product.trademark}</sup>
+                        <span className="inline-flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+                          {product.id === 'amazex' ? (
+                            <AmazexMark size={20} />
+                          ) : (
+                            <SahajoMark size={20} />
+                          )}
+                          <span>
+                            {product.name}
+                            <sup className="text-[10px]">{product.trademark}</sup>
+                          </span>
                         </span>
                         <span
                           className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full"

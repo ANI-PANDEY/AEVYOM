@@ -147,80 +147,36 @@ export function SahajoMark({ size = 28 }: { size?: number }) {
       className="shrink-0"
     >
       <defs>
-        <linearGradient id="sahajo-top-s" x1="12" y1="28" x2="88" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#22D3EE" />
-          <stop offset="50%" stopColor="#2563EB" />
-          <stop offset="100%" stopColor="#6D28D9" />
+        <linearGradient id="sahajo-cyan" x1="30" y1="10" x2="70" y2="90" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#18E0F0" />
+          <stop offset="100%" stopColor="#00B4D8" />
         </linearGradient>
-        <linearGradient id="sahajo-bot-s" x1="14" y1="88" x2="86" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FACC15" />
-          <stop offset="50%" stopColor="#F97316" />
-          <stop offset="100%" stopColor="#EA580C" />
+        <linearGradient id="sahajo-orange" x1="12" y1="30" x2="46" y2="70" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF8C00" />
+          <stop offset="100%" stopColor="#F96302" />
         </linearGradient>
-        <linearGradient id="sahajo-diamond" x1="32" y1="32" x2="68" y2="68" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#6D28D9" />
-          <stop offset="100%" stopColor="#3B0764" />
+        <linearGradient id="sahajo-purple" x1="54" y1="28" x2="88" y2="72" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6D00B8" />
+          <stop offset="100%" stopColor="#8A00C2" />
         </linearGradient>
       </defs>
 
-      {/* Top Cyan-Blue-Violet 'S' Ribbon */}
+      {/* Left Orange Wing */}
       <path
-        d="M84 12 H44 C24 12 14 22 14 34 C14 45 23 51 35 53 L48 39 C36 37 32 34 32 30 C32 26 36 24 44 24 H76 L84 12 Z"
-        fill="url(#sahajo-top-s)"
+        d="M36 28 C25 36 14 44 14 52 C14 60 28 70 36 74 C42 77 45 72 43 66 C39 58 34 51 34 42 C34 36 37 31 36 28 Z"
+        fill="url(#sahajo-orange)"
       />
 
-      {/* Bottom Amber-Orange 'S' Ribbon */}
+      {/* Right Royal Violet Wing */}
       <path
-        d="M16 88 H56 C76 88 86 78 86 66 C86 55 77 49 65 47 L52 61 C64 63 68 66 68 70 C68 74 64 76 56 76 H24 L16 88 Z"
-        fill="url(#sahajo-bot-s)"
+        d="M64 72 C75 64 86 56 86 48 C86 40 72 30 64 26 C58 23 55 28 57 34 C61 42 66 49 66 58 C66 64 63 69 64 72 Z"
+        fill="url(#sahajo-purple)"
       />
 
-      {/* Orbital Ring */}
-      <ellipse
-        cx="50"
-        cy="50"
-        rx="42"
-        ry="15"
-        transform="rotate(-16 50 50)"
-        stroke="#38BDF8"
-        strokeOpacity="0.65"
-        strokeWidth="2"
-      />
-      <circle cx="14" cy="64" r="3.5" fill="#38BDF8" />
-
-      {/* Center Violet Diamond */}
-      <rect
-        x="34"
-        y="34"
-        width="32"
-        height="32"
-        rx="7"
-        transform="rotate(45 50 50)"
-        fill="url(#sahajo-diamond)"
-        stroke="#A78BFA"
-        strokeOpacity="0.5"
-        strokeWidth="1.5"
-      />
-
-      {/* CRM 3-Person Group Silhouette */}
-      <circle cx="50" cy="45.5" r="3.4" fill="#FFFFFF" />
+      {/* Center Flowing Cyan 'S' Ribbon */}
       <path
-        d="M44 55 C44 51.8 46.7 50 50 50 C53.3 50 56 51.8 56 55"
-        fill="#FFFFFF"
-      />
-      <circle cx="42.5" cy="47.2" r="2.3" fill="#E0E7FF" />
-      <path
-        d="M38.5 54.5 C38.5 52.3 40.3 51 42.5 51"
-        stroke="#E0E7FF"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <circle cx="57.5" cy="47.2" r="2.3" fill="#E0E7FF" />
-      <path
-        d="M61.5 54.5 C61.5 52.3 59.7 51 57.5 51"
-        stroke="#E0E7FF"
-        strokeWidth="2.2"
-        strokeLinecap="round"
+        d="M72 20 C62 10 40 11 33 24 C26 37 36 47 45 54 C54 61 58 66 54 73 C50 80 36 81 26 73 C32 88 58 91 68 77 C77 64 68 51 57 42 C48 35 44 29 48 23 C52 17 64 17 72 20 Z"
+        fill="url(#sahajo-cyan)"
       />
     </svg>
   );

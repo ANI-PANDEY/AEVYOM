@@ -16,6 +16,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { ProductTopBar } from './ProductTopBar';
+import { SahajoMark } from './BrandLogo';
 import type { AppRoute } from '../lib/router';
 import type { AppointmentFocus } from '../types';
 
@@ -453,7 +454,7 @@ export function SahajoPage({
       <footer className="border-t border-[#E2DDD2] dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#07090F] py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-3">
-            <Layers className="h-4 w-4 text-[#F97316]" />
+            <SahajoMark size={20} />
             <span>
               <strong className="text-[#0B0F17] dark:text-white">sahajo®</strong> — A Flagship
               Platform by AEVYOM® Technologies

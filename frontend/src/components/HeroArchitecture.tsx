@@ -110,8 +110,8 @@ export function HeroArchitecture({
         className="pointer-events-none absolute -bottom-24 -left-24 h-[360px] w-[360px] rounded-full bg-gradient-to-tr from-[#F97316]/12 via-[#6D28D9]/8 to-transparent blur-3xl"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Editorial Headline & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -137,11 +137,11 @@ export function HeroArchitecture({
               products that help businesses operate, grow and stay ahead.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={onExploreServices}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:brightness-110 transition-all active:scale-[0.99]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:brightness-110 transition-all active:scale-[0.99]"
               >
                 Explore Our Services
                 <ArrowRight className="h-4 w-4" />
@@ -150,7 +150,7 @@ export function HeroArchitecture({
               <button
                 type="button"
                 onClick={onExploreProducts}
-                className="inline-flex items-center gap-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-sm hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all active:scale-[0.99]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-sm hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all active:scale-[0.99]"
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#F97316] text-white">
                   <Play className="h-2.5 w-2.5 fill-current ml-0.5" />
@@ -214,8 +214,95 @@ export function HeroArchitecture({
                 </div>
               </div>
 
-              {/* Hybrid SVG Circuit + Crisp Interactive Glass Node Cards */}
-              <div className="relative h-[340px] sm:h-[350px] w-full rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#060A14]/85 overflow-hidden">
+              {/* Mobile-First Topology Grid (Zero Overlap on < 640px) */}
+              <div className="sm:hidden rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#060A14]/85 p-3.5 space-y-3">
+                {/* Centered AI Core OS Hub */}
+                <div className="flex items-center justify-between rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 px-3.5 py-2.5">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl border bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#0F172A] text-white shadow-sm transition-all duration-300"
+                      style={{
+                        boxShadow: `0 8px 20px -6px ${active.color}60`,
+                        borderColor: active.color,
+                      }}
+                    >
+                      <span className="text-xs font-extrabold leading-none">AI</span>
+                      <span
+                        className="mt-0.5 font-mono text-[6.5px] font-semibold tracking-wider"
+                        style={{ color: active.color }}
+                      >
+                        CORE
+                      </span>
+                    </div>
+                    <div>
+                      <div className="font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                        ACTIVE TOPOLOGY NODE
+                      </div>
+                      <div className="text-xs font-bold text-[#0F172A] dark:text-white">
+                        {active.label}
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    className="h-2.5 w-2.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: active.color }}
+                  />
+                </div>
+
+                {/* 2x2 Responsive Node Cards */}
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
+                  {ARCH_NODES.map((node) => {
+                    const Icon = node.icon;
+                    const isSelected = selectedId === node.id;
+                    return (
+                      <motion.button
+                        key={node.id}
+                        type="button"
+                        onClick={() => {
+                          setAutoCycle(false);
+                          setSelectedId(node.id);
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                        className={`rounded-xl border bg-white dark:bg-slate-900 p-3 text-left transition-all ${
+                          isSelected
+                            ? 'shadow-md'
+                            : 'border-slate-200/90 dark:border-slate-800 shadow-sm'
+                        }`}
+                        style={
+                          isSelected
+                            ? {
+                                borderColor: node.color,
+                                boxShadow: `0 8px 20px -6px ${node.color}38`,
+                              }
+                            : undefined
+                        }
+                      >
+                        <div className="flex items-center justify-between gap-1.5">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className="h-2 w-2 shrink-0 rounded-full"
+                              style={{ backgroundColor: node.color }}
+                            />
+                            <span className="font-mono text-[9px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                              {node.shortTag}
+                            </span>
+                          </div>
+                          <Icon
+                            className="h-3.5 w-3.5 shrink-0"
+                            style={{ color: isSelected ? node.color : '#94A3B8' }}
+                          />
+                        </div>
+                        <div className="mt-1.5 text-xs font-bold text-[#0F172A] dark:text-white leading-snug">
+                          {node.label}
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Desktop / Tablet Hybrid SVG Circuit + Crisp Interactive Glass Node Cards */}
+              <div className="hidden sm:block relative h-[350px] w-full rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#060A14]/85 overflow-hidden">
                 {/* Underlying SVG Circuit & Isometric Stack */}
                 <svg
                   viewBox="0 0 540 350"

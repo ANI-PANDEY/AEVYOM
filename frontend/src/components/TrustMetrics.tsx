@@ -35,9 +35,9 @@ export function TrustMetrics() {
   return (
     <section className="border-b border-[#E2DDD2] dark:border-slate-800/80 bg-[#FAF9F5] dark:bg-[#0B0F19] transition-colors">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 divide-y divide-[#E2DDD2] dark:divide-slate-800 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-[#E2DDD2] dark:bg-slate-800 lg:grid-cols-4">
           {TRUST_METRICS.map((item, idx) => (
-            <div key={item.label} className="px-6 py-8 sm:py-10">
+            <div key={item.label} className="bg-[#FAF9F5] dark:bg-[#0B0F19] px-4 py-6 sm:px-6 sm:py-10">
               <div className="flex items-center gap-2">
                 <span
                   className="h-1.5 w-1.5 rounded-full"

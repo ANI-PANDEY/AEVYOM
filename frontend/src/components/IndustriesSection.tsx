@@ -67,7 +67,7 @@ export function IndustriesSection({ onConsultIndustry }: IndustriesSectionProps)
         </div>
 
         {/* 6 Interactive Industry Modules Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
           {INDUSTRIES.map((industry) => {
             const Icon = INDUSTRY_ICONS[industry.id] ?? Building;
             const color = INDUSTRY_COLORS[industry.id] ?? '#6D28D9';

@@ -56,8 +56,44 @@ export function ComparisonSection({ onBookArchitectureReview }: ComparisonSectio
           </button>
         </div>
 
-        {/* Comparison Matrix */}
-        <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#E2DDD2] dark:border-slate-800 bg-white dark:bg-[#0E1422] shadow-architectural">
+        {/* Mobile Stacked Comparison Cards */}
+        <div className="mt-8 space-y-3.5 md:hidden">
+          {COMPARISON_ROWS.map((row) => (
+            <div
+              key={row.dimension}
+              className="rounded-2xl border border-[#E2DDD2] dark:border-slate-800 bg-white dark:bg-[#0E1422] p-4 shadow-architectural space-y-3"
+            >
+              <div className="font-mono text-xs font-bold tracking-wider text-[#0B0F17] dark:text-white uppercase border-b border-[#E2DDD2]/70 dark:border-slate-800 pb-2">
+                {row.dimension}
+              </div>
+              <div className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">
+                  <X className="h-3 w-3" />
+                </span>
+                <div>
+                  <div className="font-mono text-[10px] font-semibold text-slate-400 uppercase mb-0.5">
+                    Legacy Approach
+                  </div>
+                  <span>{row.legacy}</span>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 rounded-xl bg-[#6D28D9]/[0.04] dark:bg-[#7C3AED]/[0.08] p-2.5 text-xs font-medium text-[#0B0F17] dark:text-slate-100">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400">
+                  <Check className="h-3 w-3" />
+                </span>
+                <div>
+                  <div className="font-mono text-[10px] font-semibold text-[#6D28D9] dark:text-[#A78BFA] uppercase mb-0.5">
+                    AEVYOM Platform
+                  </div>
+                  <span>{row.aevyom}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Comparison Matrix */}
+        <div className="relative mt-10 hidden md:block overflow-hidden rounded-2xl border border-[#E2DDD2] dark:border-slate-800 bg-white dark:bg-[#0E1422] shadow-architectural">
 
           <div className="relative z-10 overflow-x-auto">
             <table className="w-full min-w-[680px] text-left border-collapse">

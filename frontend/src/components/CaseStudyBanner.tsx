@@ -73,7 +73,7 @@ export function CaseStudyBanner({
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Left Column: Clear Brand Identity & Value Proposition */}
-            <div className="p-8 sm:p-10 lg:col-span-6 lg:p-12 flex flex-col justify-between">
+            <div className="p-5 sm:p-10 lg:col-span-6 lg:p-12 flex flex-col justify-between">
               <div>
                 <div className="font-mono text-xs font-semibold tracking-[0.2em] text-[#6D28D9] dark:text-[#A78BFA] uppercase">
                   — WHO WE ARE &amp; WHAT WE BUILD
@@ -143,8 +143,8 @@ export function CaseStudyBanner({
             </div>
 
             {/* Right Column: Interactive Live Ecosystem Panel */}
-            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-[#E2DDD2] dark:border-slate-800 bg-[#F3F0E8]/60 dark:bg-[#07090F]/70 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-              <div className="min-h-[340px] flex flex-col justify-between rounded-2xl border border-[#E2DDD2] dark:border-slate-800 bg-white/95 dark:bg-[#0B1120]/95 p-5 sm:p-6 shadow-architectural">
+            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-[#E2DDD2] dark:border-slate-800 bg-[#F3F0E8]/60 dark:bg-[#07090F]/70 p-4 sm:p-8 lg:p-10 flex flex-col justify-center">
+              <div className="min-h-[280px] sm:min-h-[340px] flex flex-col justify-between rounded-2xl border border-[#E2DDD2] dark:border-slate-800 bg-white/95 dark:bg-[#0B1120]/95 p-4 sm:p-6 shadow-architectural">
                 <div className="flex items-center justify-between border-b border-[#E2DDD2]/70 dark:border-slate-800 pb-3 mb-4">
                   <span className="font-mono text-[10px] font-semibold tracking-wider text-[#6D28D9] dark:text-[#A78BFA] uppercase">
                     {activeView === 'who-we-are' && '01 • COMPANY DNA & STUDIO'}

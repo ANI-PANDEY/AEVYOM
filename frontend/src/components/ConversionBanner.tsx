@@ -9,7 +9,7 @@ export function ConversionBanner({ onGetInTouch, onScheduleCall }: ConversionBan
   return (
     <section className="bg-white dark:bg-[#0B1120] py-16 sm:py-20 transition-colors">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-conversion px-8 py-14 text-white shadow-elevated sm:px-14 sm:py-16">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-conversion px-5 py-10 text-white shadow-elevated sm:px-14 sm:py-16">
           {/* Subtle architectural hairline overlay */}
           <div
             aria-hidden="true"
@@ -32,11 +32,11 @@ export function ConversionBanner({ onGetInTouch, onScheduleCall }: ConversionBan
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 shrink-0">
               <button
                 type="button"
                 onClick={onGetInTouch}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] shadow-sm hover:bg-slate-100 transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] shadow-sm hover:bg-slate-100 transition-colors"
               >
                 Get in Touch
                 <ArrowRight className="h-4 w-4" />
@@ -45,7 +45,7 @@ export function ConversionBanner({ onGetInTouch, onScheduleCall }: ConversionBan
               <button
                 type="button"
                 onClick={onScheduleCall}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/50 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/50 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
               >
                 <Calendar className="h-4 w-4" />
                 Schedule a Call

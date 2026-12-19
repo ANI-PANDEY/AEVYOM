@@ -1,9 +1,13 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
+const defaultDbPath = process.env.VERCEL
+  ? '/tmp/aevyom.db'
+  : path.resolve(process.cwd(), 'aevyom.db');
+
 const dbPath = process.env.DATABASE_PATH
   ? path.resolve(process.cwd(), process.env.DATABASE_PATH)
-  : path.resolve(process.cwd(), 'aevyom.db');
+  : defaultDbPath;
 
 export const db = new DatabaseSync(dbPath);
 

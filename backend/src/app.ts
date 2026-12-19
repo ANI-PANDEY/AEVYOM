@@ -7,7 +7,10 @@ import { initializeDatabase } from './db/database.js';
 import { seedDatabase } from './data/seed.js';
 import { apiRouter } from './routes/apiRoutes.js';
 
-const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000';
+const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
 
 initializeDatabase();
 seedDatabase();
@@ -19,21 +22,32 @@ app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin) {
-        callback(null, true);
-        return;
-      }
-      const allowed = [FRONTEND_ORIGIN, 'http://127.0.0.1:3000', 'http://localhost:5173'];
-      if (allowed.includes(origin) || origin.endsWith('.vercel.app')) {
-        callback(null, true);
-        return;
-      }
-      callback(new Error('Not allowed by CORS'));
-    },
-    methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
-    credentials: true,
+  cors((req, callback) => {
+    const origin = req.headers.origin;
+    if (!origin) {
+      callback(null, { origin: true, credentials: true });
+      return;
+    }
+
+    let isSameHost = false;
+    try {
+      const originHost = new URL(origin).host;
+      isSameHost = Boolean(req.headers.host && originHost === req.headers.host);
+    } catch {
+      isSameHost = false;
+    }
+
+    const allowed = [...FRONTEND_ORIGINS, 'http://127.0.0.1:3000', 'http://localhost:5173'];
+    if (isSameHost || allowed.includes(origin) || origin.endsWith('.vercel.app')) {
+      callback(null, {
+        origin: true,
+        methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+        credentials: true,
+      });
+      return;
+    }
+
+    callback(new Error('Not allowed by CORS'));
   })
 );
 app.use(express.json({ limit: '100kb' }));

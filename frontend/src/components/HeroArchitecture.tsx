@@ -37,7 +37,7 @@ const ARCH_NODES: ArchNode[] = [
     detail: 'Zero-trust Kubernetes & Terraform multi-region fabric with automated FinOps.',
     color: '#0EA5E9',
     icon: Cloud,
-    positionClass: 'top-3 left-3 sm:top-4 sm:left-4',
+    positionClass: 'top-2 left-2 sm:top-4 sm:left-4',
     pathD: 'M 135 66 L 205 66 L 245 142',
   },
   {
@@ -48,7 +48,7 @@ const ARCH_NODES: ArchNode[] = [
     detail: 'Real-time event ingestion, anomaly detection & executive KPI cockpits.',
     color: '#7C3AED',
     icon: BarChart3,
-    positionClass: 'top-3 right-3 sm:top-4 sm:right-4',
+    positionClass: 'top-2 right-2 sm:top-4 sm:right-4',
     pathD: 'M 405 66 L 335 66 L 295 142',
   },
   {
@@ -59,7 +59,7 @@ const ARCH_NODES: ArchNode[] = [
     detail: 'Type-safe SaaS platforms, edge POS systems & composable microservices.',
     color: '#2563EB',
     icon: Code2,
-    positionClass: 'bottom-3 left-3 sm:bottom-4 sm:left-4',
+    positionClass: 'bottom-2 left-2 sm:bottom-4 sm:left-4',
     pathD: 'M 135 284 L 205 284 L 245 208',
   },
   {
@@ -70,7 +70,7 @@ const ARCH_NODES: ArchNode[] = [
     detail: 'Row-isolated relational ledgers paired with governed organizational knowledge graphs.',
     color: '#F97316',
     icon: Database,
-    positionClass: 'bottom-3 right-3 sm:bottom-4 sm:right-4',
+    positionClass: 'bottom-2 right-2 sm:bottom-4 sm:right-4',
     pathD: 'M 405 284 L 335 284 L 295 208',
   },
 ];
@@ -214,95 +214,8 @@ export function HeroArchitecture({
                 </div>
               </div>
 
-              {/* Mobile-First Topology Grid (Zero Overlap on < 640px) */}
-              <div className="sm:hidden rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#060A14]/85 p-3.5 space-y-3">
-                {/* Centered AI Core OS Hub */}
-                <div className="flex items-center justify-between rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 px-3.5 py-2.5">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl border bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#0F172A] text-white shadow-sm transition-all duration-300"
-                      style={{
-                        boxShadow: `0 8px 20px -6px ${active.color}60`,
-                        borderColor: active.color,
-                      }}
-                    >
-                      <span className="text-xs font-extrabold leading-none">AI</span>
-                      <span
-                        className="mt-0.5 font-mono text-[6.5px] font-semibold tracking-wider"
-                        style={{ color: active.color }}
-                      >
-                        CORE
-                      </span>
-                    </div>
-                    <div>
-                      <div className="font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                        ACTIVE TOPOLOGY NODE
-                      </div>
-                      <div className="text-xs font-bold text-[#0F172A] dark:text-white">
-                        {active.label}
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    className="h-2.5 w-2.5 rounded-full animate-pulse"
-                    style={{ backgroundColor: active.color }}
-                  />
-                </div>
-
-                {/* 2x2 Responsive Node Cards */}
-                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
-                  {ARCH_NODES.map((node) => {
-                    const Icon = node.icon;
-                    const isSelected = selectedId === node.id;
-                    return (
-                      <motion.button
-                        key={node.id}
-                        type="button"
-                        onClick={() => {
-                          setAutoCycle(false);
-                          setSelectedId(node.id);
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                        className={`rounded-xl border bg-white dark:bg-slate-900 p-3 text-left transition-all ${
-                          isSelected
-                            ? 'shadow-md'
-                            : 'border-slate-200/90 dark:border-slate-800 shadow-sm'
-                        }`}
-                        style={
-                          isSelected
-                            ? {
-                                borderColor: node.color,
-                                boxShadow: `0 8px 20px -6px ${node.color}38`,
-                              }
-                            : undefined
-                        }
-                      >
-                        <div className="flex items-center justify-between gap-1.5">
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <span
-                              className="h-2 w-2 shrink-0 rounded-full"
-                              style={{ backgroundColor: node.color }}
-                            />
-                            <span className="font-mono text-[9px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 truncate">
-                              {node.shortTag}
-                            </span>
-                          </div>
-                          <Icon
-                            className="h-3.5 w-3.5 shrink-0"
-                            style={{ color: isSelected ? node.color : '#94A3B8' }}
-                          />
-                        </div>
-                        <div className="mt-1.5 text-xs font-bold text-[#0F172A] dark:text-white leading-snug">
-                          {node.label}
-                        </div>
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Desktop / Tablet Hybrid SVG Circuit + Crisp Interactive Glass Node Cards */}
-              <div className="hidden sm:block relative h-[350px] w-full rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#060A14]/85 overflow-hidden">
+              {/* Hybrid SVG Circuit + Crisp Interactive Glass Node Cards (Responsive for Mobile & Desktop) */}
+              <div className="relative h-[250px] sm:h-[350px] w-full rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#060A14]/85 overflow-hidden">
                 {/* Underlying SVG Circuit & Isometric Stack */}
                 <svg
                   viewBox="0 0 540 350"
@@ -400,25 +313,25 @@ export function HeroArchitecture({
 
                 {/* Central AI Core Processor Chip */}
                 <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-                  <div className="relative flex h-[88px] w-[88px] items-center justify-center">
+                  <div className="relative flex h-[56px] w-[56px] sm:h-[88px] sm:w-[88px] items-center justify-center">
                     <motion.div
                       animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.1, 0.4] }}
                       transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute inset-0 rounded-2xl border-2"
+                      className="absolute inset-0 rounded-xl sm:rounded-2xl border-2"
                       style={{ borderColor: active.color }}
                     />
                     <div
-                      className="relative flex h-[76px] w-[76px] flex-col items-center justify-center rounded-2xl border bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#0F172A] text-white shadow-elevated transition-all duration-300"
+                      className="relative flex h-[48px] w-[48px] sm:h-[76px] sm:w-[76px] flex-col items-center justify-center rounded-xl sm:rounded-2xl border bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#0F172A] text-white shadow-elevated transition-all duration-300"
                       style={{
                         boxShadow: `0 14px 32px -6px ${active.color}55`,
                         borderColor: active.color,
                       }}
                     >
-                      <span className="text-xl font-extrabold tracking-tight leading-none">
+                      <span className="text-sm sm:text-xl font-extrabold tracking-tight leading-none">
                         AI
                       </span>
                       <span
-                        className="mt-1 font-mono text-[8.5px] font-semibold tracking-[0.16em]"
+                        className="mt-0.5 sm:mt-1 font-mono text-[6.5px] sm:text-[8.5px] font-semibold tracking-[0.14em] sm:tracking-[0.16em]"
                         style={{ color: active.color }}
                       >
                         CORE OS
@@ -441,7 +354,7 @@ export function HeroArchitecture({
                       }}
                       whileTap={{ scale: 0.98 }}
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className={`absolute ${node.positionClass} z-20 w-[165px] sm:w-[202px] rounded-xl border bg-white/95 dark:bg-slate-900/95 p-3 text-left backdrop-blur-sm transition-colors duration-200 ${
+                      className={`absolute ${node.positionClass} z-20 w-[44%] sm:w-[202px] rounded-lg sm:rounded-xl border bg-white/95 dark:bg-slate-900/95 p-2 sm:p-3 text-left backdrop-blur-sm transition-colors duration-200 ${
                         isSelected
                           ? 'shadow-md'
                           : 'border-slate-200/90 dark:border-slate-800 shadow-sm hover:border-slate-300 dark:hover:border-slate-700'
@@ -455,25 +368,25 @@ export function HeroArchitecture({
                           : undefined
                       }
                     >
-                      <div className="flex items-center justify-between gap-1.5">
-                        <div className="flex items-center gap-1.5">
+                      <div className="flex items-center justify-between gap-1">
+                        <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                           <span
-                            className="h-2 w-2 rounded-full transition-transform duration-200"
+                            className="h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full transition-transform duration-200"
                             style={{
                               backgroundColor: node.color,
                               transform: isSelected ? 'scale(1.25)' : 'scale(1)',
                             }}
                           />
-                          <span className="font-mono text-[9px] font-semibold tracking-wider text-slate-500 dark:text-slate-400">
+                          <span className="font-mono text-[7.5px] sm:text-[9px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 truncate">
                             {node.shortTag}
                           </span>
                         </div>
                         <Icon
-                          className="h-3.5 w-3.5 shrink-0 transition-colors"
+                          className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 transition-colors"
                           style={{ color: isSelected ? node.color : '#94A3B8' }}
                         />
                       </div>
-                      <div className="mt-1.5 text-xs sm:text-[13px] font-bold text-[#0F172A] dark:text-white truncate">
+                      <div className="mt-1 sm:mt-1.5 text-[11px] sm:text-[13px] font-bold text-[#0F172A] dark:text-white truncate">
                         {node.label}
                       </div>
                     </motion.button>
